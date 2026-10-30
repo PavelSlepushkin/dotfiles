@@ -2,4 +2,4 @@
 	name = Pavel Slepushkin
 	email = pavel.slepushkin@kyriba.com
 [push]
-	autoSetupRemote = yes
+	autoSetupRemote = true

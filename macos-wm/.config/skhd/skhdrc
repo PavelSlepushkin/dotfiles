@@ -2,14 +2,14 @@
 # open terminal
 default <  cmd - return :  /Applications/Alacritty.app/Contents/MacOS/alacritty
 
-# toggle mic in google chrome - meet
-default < cmd - m : osascript ~/applescripts/chrome_meet_mic_toggle.script  
-default < cmd + shift - m : osascript ~/applescripts/chrome_meet_bring_to_front.script  
-default < f5 : osascript ~/applescripts/chrome_meet_bring_to_front.script  
+# toggle mic in google chrome - meet - not needed
+# default < cmd - m : osascript ~/applescripts/chrome_meet_mic_toggle.script  
+# default < cmd + shift - m : osascript ~/applescripts/chrome_meet_bring_to_front.script  
+# default < f5 : osascript ~/applescripts/chrome_meet_bring_to_front.script  
 # copy to clipboard
 default < cmd - p : zsh -c "cat /Users/pavel.slepushkin/notes/one-timepwd|pbcopy ; sleep 30 ; echo ''|pbcopy"
-# open what we have in clipboard(mostly for urls)
-cmd - o : u=$(pbpaste); open $u
+# open what we have in clipboard(mostly for urls) - not needed,
+# cmd - o : u=$(pbpaste); open $u
 
 # shortcuts for yabai
 # DO NOT USE CMD/Super key for yabai shortcuts
@@ -31,6 +31,8 @@ ctrl + lalt - k : yabai -m window --warp north
 ctrl + lalt - h : yabai -m window --warp west
 ctrl + lalt - l : yabai -m window --warp east
 ## move window to space and focus it #
+# does not work from macos 15
+# enable - Tahow 26.4 see https://github.com/asmvik/yabai/issues/2788
 shift + alt - 1 : yabai -m window --space 1 --focus;
 shift + alt - 2 : yabai -m window --space 2 --focus;
 shift + alt - 3 : yabai -m window --space 3 --focus;
@@ -43,14 +45,23 @@ shift + alt - 7 : yabai -m window --space 7 --focus;
 # alt - q : yabai -m display --focus west
 # alt - w : yabai -m display --focus east
 # focus space+display - change display and passthrough to macOS
-cmd - 1 -> : yabai -m display --focus west
-cmd - 2 -> : yabai -m display --focus west
-cmd - 3 -> : yabai -m display --focus west
-cmd - 4 -> : yabai -m display --focus west
-cmd - 5 -> : yabai -m display --focus west
-cmd - 6 -> : yabai -m display --focus east
-cmd - 7 -> : yabai -m display --focus east
-
+# macos 27 - no passthrough, so focus display, then synthesize ctrl - N
+# (macOS "switch to desktop N" shortcut is ctrl - N)
+# cmd - 1 : yabai -m display --focus west; skhd -k "ctrl - 1"
+# cmd - 2 : yabai -m display --focus west; skhd -k "ctrl - 2"
+# cmd - 3 : yabai -m display --focus west; skhd -k "ctrl - 3"
+# cmd - 4 : yabai -m display --focus west; skhd -k "ctrl - 4"
+# cmd - 5 : yabai -m display --focus west; skhd -k "ctrl - 5"
+# cmd - 6 : yabai -m display --focus east; skhd -k "ctrl - 6"
+# cmd - 7 : yabai -m display --focus east; skhd -k "ctrl - 7"
+cmd - 1 : yabai -m display --focus west; /Applications/InstantSpaceSwitcher.app/Contents/MacOS/ISSCli index 1
+cmd - 2 : yabai -m display --focus west; /Applications/InstantSpaceSwitcher.app/Contents/MacOS/ISSCli index 2
+cmd - 3 : yabai -m display --focus west; /Applications/InstantSpaceSwitcher.app/Contents/MacOS/ISSCli index 3
+cmd - 4 : yabai -m display --focus west; /Applications/InstantSpaceSwitcher.app/Contents/MacOS/ISSCli index 4
+cmd - 5 : yabai -m display --focus west; /Applications/InstantSpaceSwitcher.app/Contents/MacOS/ISSCli index 5
+cmd - 6 : yabai -m display --focus east; /Applications/InstantSpaceSwitcher.app/Contents/MacOS/ISSCli index 6
+cmd - 7 : yabai -m display --focus east; /Applications/InstantSpaceSwitcher.app/Contents/MacOS/ISSCli index 7
+#use instantSpaceSwitcher - /Applications/InstantSpaceSwitcher.app/Contents/MacOS/ISSCli index 5
 # Rotate layout clockwise
 shift + alt - r : yabai -m space --rotate 270
 # flip along y-axis
@@ -66,7 +77,7 @@ shift + alt - t : yabai -m window --toggle float --grid 4:4:1:1:2:2
 lalt - m : yabai -m window --toggle zoom-fullscreen
 # lalt - p : yabai -m window --toggle zoom-parent
 # stack
-lalt - s : yabai -m window --stack sibling 
+ralt - s : yabai -m window --stack sibling 
 # cycle in stack
 lalt - p : yabai -m window --focus stack.prev || yabai -m window --focus stack.last
 lalt - n : yabai -m window --focus stack.next || yabai -m window --focus stack.first

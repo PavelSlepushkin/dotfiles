@@ -1,0 +1,3 @@
+export EDITOR=nvim
+export BAT_THEME=Nord
+export CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN=1

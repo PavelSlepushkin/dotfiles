@@ -1,32 +1,13 @@
 # dotfiles
 
-## Setup
+Managed with [GNU Stow](https://www.gnu.org/software/stow/). Each top-level directory is a package mirroring `$HOME`.
+
+## Install
 ```sh
-git init --bare $HOME/.dotfiles
-alias dotfiles='git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME'
-dotfiles remote add origin git@github.com:PavelSlepushkin/dotfiles.git
+brew install stow
+git clone git@github.com:PavelSlepushkin/dotfiles.git ~/dotfiles
+cd ~/dotfiles
+stow zsh git tmux nvim alacritty finicky inputrc bash macos-wm   # i3 on Linux only
 ```
 
-## Replication
-```sh
-git clone --separate-git-dir=$HOME/.dotfiles git@github.com:PavelSlepushkin/dotfiles.git dotfiles-tmp
-rsync --recursive --verbose --exclude '.git' dotfiles-tmp/ $HOME/
-rm --recursive dotfiles-tmp
-```
-
-## Configuration
-```sh
-dotfiles config status.showUntrackedFiles no
-dotfiles remote add origin git@github.com:PavelSlepushkin/dotfiles.git
-```
-
-## Usage
-```sh
-dotfiles status
-dotfiles add .gitconfig
-dotfiles commit -m 'Add gitconfig'
-dotfiles push
-```
-
-### Decription:
-https://www.atlassian.com/git/tutorials/dotfiles
+Use `stow -n -v <pkg>` for a dry run, `stow -R <pkg>` after adding files, `stow -D <pkg>` to unlink.

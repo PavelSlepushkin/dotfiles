@@ -39,14 +39,14 @@ _comp_options+=(globdots)
 # brew
 eval "$(/opt/homebrew/bin/brew shellenv)"
 # PATH
-export PATH=${KREW_ROOT:-$HOME/.krew}/bin:$HOME/.local/bin:$HOME/go/bin:$PATH
+export PATH=${KREW_ROOT:-$HOME/.krew}/bin:$HOME/.local/bin:$HOME/go/bin:/opt/homebrew/opt/openjdk@11/bin:$PATH
 
 # source $ZDOTDIR/prompt.zsh
 source $ZDOTDIR/vim-mode.zsh
 source $ZDOTDIR/aliases.zsh
 source $ZDOTDIR/functions.zsh
-# additional work-specific 
-[[ -f $ZDOTDIR/functions_add.zsh ]] && source $ZDOTDIR/functions_add.zsh
+# work-specific (functions, awsp): separate private repo ~/dotfiles-work, package zsh-work
+for f in $ZDOTDIR/work/*.zsh(N); do source $f; done
 # vault 
 export VAULT_ADDR=https://vault.core.aws.kyriba.com 
 #Plugins

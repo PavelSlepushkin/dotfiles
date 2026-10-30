@@ -35,3 +35,14 @@ export PATH=$PATH:$(go env GOPATH)/bin
 export GOPATH=$(go env GOPATH)
 alias vi="nvim"
 alias vim="nvim"
+
+complete -C /opt/homebrew/Cellar/tfenv/3.0.0/versions/1.9.8/terraform terraform
+
+# Added by LM Studio CLI (lms)
+export PATH="$PATH:/Users/pavel.slepushkin/.lmstudio/bin"
+# End of LM Studio CLI section
+
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/pavel.slepushkin/.local/bin:$PATH"
