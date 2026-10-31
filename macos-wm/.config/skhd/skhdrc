@@ -47,20 +47,20 @@ shift + alt - 7 : yabai -m window --space 7 --focus;
 # focus space+display - change display and passthrough to macOS
 # macos 27 - no passthrough, so focus display, then synthesize ctrl - N
 # (macOS "switch to desktop N" shortcut is ctrl - N)
-# cmd - 1 : yabai -m display --focus west; skhd -k "ctrl - 1"
-# cmd - 2 : yabai -m display --focus west; skhd -k "ctrl - 2"
-# cmd - 3 : yabai -m display --focus west; skhd -k "ctrl - 3"
-# cmd - 4 : yabai -m display --focus west; skhd -k "ctrl - 4"
-# cmd - 5 : yabai -m display --focus west; skhd -k "ctrl - 5"
-# cmd - 6 : yabai -m display --focus east; skhd -k "ctrl - 6"
-# cmd - 7 : yabai -m display --focus east; skhd -k "ctrl - 7"
-cmd - 1 : yabai -m display --focus west; /Applications/InstantSpaceSwitcher.app/Contents/MacOS/ISSCli index 1
-cmd - 2 : yabai -m display --focus west; /Applications/InstantSpaceSwitcher.app/Contents/MacOS/ISSCli index 2
-cmd - 3 : yabai -m display --focus west; /Applications/InstantSpaceSwitcher.app/Contents/MacOS/ISSCli index 3
-cmd - 4 : yabai -m display --focus west; /Applications/InstantSpaceSwitcher.app/Contents/MacOS/ISSCli index 4
-cmd - 5 : yabai -m display --focus west; /Applications/InstantSpaceSwitcher.app/Contents/MacOS/ISSCli index 5
-cmd - 6 : yabai -m display --focus east; /Applications/InstantSpaceSwitcher.app/Contents/MacOS/ISSCli index 6
-cmd - 7 : yabai -m display --focus east; /Applications/InstantSpaceSwitcher.app/Contents/MacOS/ISSCli index 7
+cmd - 1 : yabai -m display --focus west; skhd -k "ctrl - 1"
+cmd - 2 : yabai -m display --focus west; skhd -k "ctrl - 2"
+cmd - 3 : yabai -m display --focus west; skhd -k "ctrl - 3"
+cmd - 4 : yabai -m display --focus west; skhd -k "ctrl - 4"
+cmd - 5 : yabai -m display --focus west; skhd -k "ctrl - 5"
+cmd - 6 : yabai -m display --focus east; skhd -k "ctrl - 6"
+cmd - 7 : yabai -m display --focus east; skhd -k "ctrl - 7"
+# cmd - 1 : yabai -m display --focus west; /Applications/InstantSpaceSwitcher.app/Contents/MacOS/ISSCli index 1
+# cmd - 2 : yabai -m display --focus west; /Applications/InstantSpaceSwitcher.app/Contents/MacOS/ISSCli index 2
+# cmd - 3 : yabai -m display --focus west; /Applications/InstantSpaceSwitcher.app/Contents/MacOS/ISSCli index 3
+# cmd - 4 : yabai -m display --focus west; /Applications/InstantSpaceSwitcher.app/Contents/MacOS/ISSCli index 4
+# cmd - 5 : yabai -m display --focus west; /Applications/InstantSpaceSwitcher.app/Contents/MacOS/ISSCli index 5
+# cmd - 6 : yabai -m display --focus east; /Applications/InstantSpaceSwitcher.app/Contents/MacOS/ISSCli index 6
+# cmd - 7 : yabai -m display --focus east; /Applications/InstantSpaceSwitcher.app/Contents/MacOS/ISSCli index 7
 #use instantSpaceSwitcher - /Applications/InstantSpaceSwitcher.app/Contents/MacOS/ISSCli index 5
 # Rotate layout clockwise
 shift + alt - r : yabai -m space --rotate 270
