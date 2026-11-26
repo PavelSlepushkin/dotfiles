@@ -1,51 +1,15 @@
-# # Colors (Everforest Dark)
-#
-# # Default colors
-# [colors.primary]
-# background = '#2d353b'
-# foreground = '#d3c6aa'
-#
-# # Normal colors
-# [colors.normal]
-# black   = '#475258'
-# red     = '#e67e80'
-# green   = '#a7c080'
-# yellow  = '#dbbc7f'
-# blue    = '#7fbbb3'
-# magenta = '#d699b6'
-# cyan    = '#83c092'
-# white   = '#d3c6aa'
-#
-# # Bright colors
-# [colors.bright]
-# black   = '#475258'
-# red     = '#e67e80'
-# green   = '#a7c080'
-# yellow  = '#dbbc7f'
-# blue    = '#7fbbb3'
-# magenta = '#d699b6'
-# cyan    = '#83c092'
-# white   = '#d3c6aa'
+# Shared alacritty config. OS-specific settings live in ~/.config/alacritty/os.toml,
+# provided by stow package alacritty-macos or alacritty-linux (stow exactly one).
+# Requires alacritty >= 0.14 (`general.import`).
+# Note: settings here override imported files, so don't repeat OS keys here.
+[general]
 import = [
-    "~/.config/alacritty/themes/themes/everforest_dark.toml"
+    "~/.config/alacritty/themes/themes/everforest_dark.toml",
+    "~/.config/alacritty/os.toml",
 ]
 
-[font]
-size = 14
-normal = { family = "JetBrainsMono Nerd Font", style = "ExtraLight" }
-bold = { style = "Light" }
-
 [window]
-option_as_alt = "Both"
-dimensions = { columns = 159, lines = 73 }
 padding = { x = 2 , y = 2 }
-position = { x = 1283, y = 0 }
-# decorations = "None"
-decorations = "Buttonless"
 
 [terminal]
 osc52 = "CopyPaste"
-# [keyboard]
-# bindings = [
-# { key = "M", mods = "Alt|Shift", action = "ToggleSimpleFullscreen" },
-# ]

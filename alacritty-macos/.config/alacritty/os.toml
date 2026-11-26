@@ -1,0 +1,15 @@
+# macOS overrides (imported from alacritty.toml)
+[font]
+size = 14
+normal = { family = "JetBrainsMono Nerd Font", style = "ExtraLight" }
+bold = { style = "Light" }
+
+[window]
+option_as_alt = "Both"
+dimensions = { columns = 159, lines = 73 }
+position = { x = 1283, y = 0 }
+decorations = "Buttonless"
+# [keyboard]
+# bindings = [
+# { key = "M", mods = "Alt|Shift", action = "ToggleSimpleFullscreen" },
+# ]

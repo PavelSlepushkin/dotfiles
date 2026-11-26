@@ -1,0 +1,17 @@
+# Linux overrides (imported from alacritty.toml)
+[font]
+size = 11
+normal = { family = "JetBrainsMono Nerd Font", style = "Light" }
+bold = { style = "Regular" }
+
+[window]
+dimensions = { columns = 140, lines = 68 }
+decorations = "None"
+
+# Super+C/V: Hyprland sends Ctrl+Insert / Shift+Insert (see hyprland.conf), mapped here,
+# so copy/paste uses the same keys as on macOS.
+[keyboard]
+bindings = [
+{ key = "Insert", mods = "Control", action = "Copy" },
+{ key = "Insert", mods = "Shift", action = "Paste" },
+]

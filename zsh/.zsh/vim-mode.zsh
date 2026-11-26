@@ -9,6 +9,8 @@ bindkey -M viins '^[.' insert-last-word
 # binds for autocomplete
 bindkey -M viins "^[[1;3C" forward-word
 bindkey -M viins "^[[1;3D" backward-word
+bindkey -M viins "^[[1;5C" forward-word
+bindkey -M viins "^[[1;5D" backward-word
 # home/end for macOs
 bindkey -M viins "^[[1~" beginning-of-line
 bindkey -M viins "^[[4~" end-of-line

@@ -3,3 +3,6 @@
 	email = pavel.slepushkin@kyriba.com
 [push]
 	autoSetupRemote = true
+# per-machine overrides (e.g. personal email on linux) - not in repo
+[include]
+	path = ~/.gitconfig.local

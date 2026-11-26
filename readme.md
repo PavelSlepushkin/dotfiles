@@ -1,13 +1,39 @@
 # dotfiles
 
 Managed with [GNU Stow](https://www.gnu.org/software/stow/). Each top-level directory is a package mirroring `$HOME`.
+One branch for macOS and Linux: shared packages are identical, OS differences are either separate
+packages or `$OSTYPE` checks inside the file.
+
+| package | macOS | Linux | notes |
+|---|:-:|:-:|---|
+| zsh, bash, git, tmux, nvim, inputrc, alacritty | ✓ | ✓ | shared |
+| alacritty-macos / alacritty-linux | ✓ | ✓ | `~/.config/alacritty/os.toml` - stow one |
+| macos-wm, finicky | ✓ | | yabai, skhd, borders; browser picker |
+| hypr, noctalia, chrome | | ✓ | Hyprland (incl. super+c/v copy/paste); Noctalia shell; chrome flags |
+| i3 | | (✓) | legacy X11 |
 
 ## Install
 ```sh
-brew install stow
-git clone git@github.com:PavelSlepushkin/dotfiles.git ~/dotfiles
-cd ~/dotfiles
-stow zsh git tmux nvim alacritty finicky inputrc bash macos-wm   # i3 on Linux only
+git clone git@github.com:PavelSlepushkin/dotfiles.git ~/dotfiles && cd ~/dotfiles
+# macOS (brew install stow)
+stow zsh bash git tmux nvim inputrc alacritty alacritty-macos macos-wm finicky
+# Linux
+stow zsh bash git tmux nvim inputrc alacritty alacritty-linux hypr noctalia chrome
 ```
+Per-machine git settings (e.g. email) go in `~/.gitconfig.local` (included by `.gitconfig`, not in repo).
 
 Use `stow -n -v <pkg>` for a dry run, `stow -R <pkg>` after adding files, `stow -D <pkg>` to unlink.
+
+## Key flow (same on both)
+| action | macOS (skhd/yabai) | Linux (Hyprland) |
+|---|---|---|
+| terminal | cmd+Return | super+Return |
+| focus window | alt+hjkl | alt+hjkl |
+| swap window | shift+alt+hjkl | shift+alt+hjkl |
+| warp window | ctrl+alt+hjkl | ctrl+alt+hjkl |
+| toggle split / float | alt+t / shift+alt+t | alt+t / shift+alt+t |
+| zoom | alt+m | alt+m |
+| stack / cycle | ralt+s, alt+p/n, alt+[ ] | alt+s, alt+p/n, alt+[ ] |
+| go to workspace N | cmd+N | super+N |
+| move window to N | shift+alt+N | shift+alt+N |
+| copy/paste | cmd+c/v | super+c/v (hyprland sendshortcut) |

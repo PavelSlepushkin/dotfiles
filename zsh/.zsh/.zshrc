@@ -36,10 +36,13 @@ autoload -Uz compinit
 compinit
 # End of lines added by compinstall
 _comp_options+=(globdots)
-# brew
-eval "$(/opt/homebrew/bin/brew shellenv)"
 # PATH
-export PATH=${KREW_ROOT:-$HOME/.krew}/bin:$HOME/.local/bin:$HOME/go/bin:/opt/homebrew/opt/openjdk@11/bin:$PATH
+export PATH=${KREW_ROOT:-$HOME/.krew}/bin:$HOME/.local/bin:$HOME/go/bin:$HOME/.cargo/bin:$PATH
+# OS-specific
+if [[ $OSTYPE == darwin* ]]; then
+  eval "$(/opt/homebrew/bin/brew shellenv)"
+  export PATH=/opt/homebrew/opt/openjdk@11/bin:$PATH
+fi
 
 # source $ZDOTDIR/prompt.zsh
 source $ZDOTDIR/vim-mode.zsh
@@ -63,7 +66,7 @@ source <(fzf --zsh)
 
 #Completions
 [[ $commands[kubectl] ]] && source <(kubectl completion zsh)
-eval "$(task --completion zsh)"
+[[ $commands[task] ]] && eval "$(task --completion zsh)"
 
 # To customize prompt, run `p10k configure` or edit ~/.zsh/.p10k.zsh.
 [[ ! -f ~/.zsh/.p10k.zsh ]] || source ~/.zsh/.p10k.zsh
