@@ -1,50 +1,14 @@
--- additional plugins, without much config
+-- small plugins without much config
 return {
-  {
-    'echasnovski/mini.cursorword',
-    version = '*', --underline word under cursor
-    config = function()
-      require('mini.cursorword').setup()
-    end,
-  },
-
-  {
-    'kylechui/nvim-surround', --surround -add keymaps like 'ys(' - you surround, 'cs]' - change surround to ]
-    version = '*', -- Use for stability; omit to use `main` branch for the latest features
-    config = function()
-      require('nvim-surround').setup {
-        -- Configuration here, or leave empty to use defaults
-      }
-    end,
-  },
-
-  -- {
-  --   'windwp/nvim-autopairs', --autopairs (used to them in VS code)
-  --   config = function()
-  --     require('nvim-autopairs').setup()
-  --   end
-  -- },
-
-  'tpope/vim-sleuth', -- Detect tabstop and shiftwidth automatically
-  -- 'tpope/vim-unimpaired', -- handy mappins for [ and ]
-  -- {
-  --   'tummetott/unimpaired.nvim', --same but in lua with which-key support
-  --   config = function()
-  --     require('unimpaired').setup {
-  --       -- add any options here or leave empty
-  --     }
-  --   end
-  -- },
-  {
-    'jinh0/eyeliner.nvim',
-    config = function()
-      require('eyeliner').setup {
-        highlight_on_key = true, -- show highlights only after keypress
-        dim = true, -- dim all other characters if set to true (recommended!)
-      }
-    end,
-  },
+  'tpope/vim-sleuth', -- detect tabstop and shiftwidth automatically
   'towolf/vim-helm',
+  { 'kylechui/nvim-surround', version = '*', opts = {} }, -- ys( / cs]( / ds"
+  { 'lukas-reineke/indent-blankline.nvim', main = 'ibl', opts = {} },
+  { 'folke/ts-comments.nvim', event = 'VeryLazy', opts = {} }, -- better gc commentstrings (e.g. terraform)
+  {
+    'jinh0/eyeliner.nvim', -- f/t jump highlights
+    opts = { highlight_on_key = true, dim = true },
+  },
   {
     'iamcco/markdown-preview.nvim',
     cmd = { 'MarkdownPreviewToggle', 'MarkdownPreview', 'MarkdownPreviewStop' },
@@ -54,12 +18,4 @@ return {
       vim.fn['mkdp#util#install']()
     end,
   },
-  {
-    -- comments for terraform
-    'folke/ts-comments.nvim',
-    opts = {},
-    event = 'VeryLazy',
-    enabled = vim.fn.has 'nvim-0.10.0' == 1,
-  },
-  -- 'github/copilot.vim',
 }
