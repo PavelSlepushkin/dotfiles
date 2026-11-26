@@ -42,3 +42,9 @@ precmd_functions+=(set_tmux_pane_name_k8sconfig)
 function grep1() {
     awk -v pattern="${1:?pattern is empty}" 'NR==1 || $0~pattern' "${2:-/dev/stdin}";
 }
+
+# Claude session for quick checks (infra, k8s) outside any repo.
+# Runs in a subshell so the caller's cwd is untouched; args pass through (-c, -r, prompt).
+function cq() {
+  ( cd ~/claude-scratch && claude "$@" )
+}
