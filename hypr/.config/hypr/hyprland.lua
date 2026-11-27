@@ -18,6 +18,15 @@ hl.monitor({
 	scale = "auto",
 })
 
+-------------------
+---- AUTOSTART ----
+-------------------
+-- Ghostty in the background (no window) so its global SUPER+` quick terminal works
+-- (keybind lives in ~/.config/ghostty/config; needs Hyprland >= 0.56 / vicinae-hotkey-v1).
+hl.on("hyprland.start", function()
+	hl.exec_cmd("ghostty --gtk-single-instance=true --initial-window=false --quit-after-last-window-closed=false")
+end)
+
 -------------------------------
 ---- ENVIRONMENT VARIABLES ----
 -------------------------------

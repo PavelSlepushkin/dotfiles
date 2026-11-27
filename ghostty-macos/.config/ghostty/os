@@ -1,0 +1,10 @@
+# macOS overrides (included from config)
+font-family = JetBrainsMono Nerd Font Mono
+font-style = ExtraLight
+font-style-bold = Light
+font-size = 14
+
+macos-option-as-alt = true
+macos-titlebar-style = hidden
+# keep running with no windows so the quick terminal hotkey stays alive
+quit-after-last-window-closed = false

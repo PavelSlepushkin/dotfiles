@@ -1,0 +1,7 @@
+# Linux overrides (included from config)
+font-family = JetBrainsMono Nerd Font
+font-style = Light
+font-style-bold = Regular
+font-size = 11
+
+window-decoration = none

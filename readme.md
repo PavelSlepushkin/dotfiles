@@ -6,8 +6,9 @@ packages or `$OSTYPE` checks inside the file.
 
 | package | macOS | Linux | notes |
 |---|:-:|:-:|---|
-| zsh, bash, git, tmux, nvim, inputrc, alacritty | ✓ | ✓ | shared |
+| zsh, bash, git, tmux, nvim, inputrc, alacritty, ghostty | ✓ | ✓ | shared |
 | alacritty-macos / alacritty-linux | ✓ | ✓ | `~/.config/alacritty/os.toml` - stow one |
+| ghostty-macos / ghostty-linux | ✓ | ✓ | `~/.config/ghostty/os` - stow one |
 | macos-wm, finicky | ✓ | | yabai, skhd, borders; browser picker |
 | hypr, noctalia, chrome | | ✓ | Hyprland (incl. super+c/v copy/paste); Noctalia shell; chrome flags |
 | i3 | | (✓) | legacy X11 |
@@ -16,9 +17,9 @@ packages or `$OSTYPE` checks inside the file.
 ```sh
 git clone git@github.com:PavelSlepushkin/dotfiles.git ~/dotfiles && cd ~/dotfiles
 # macOS (brew install stow)
-stow zsh bash git tmux nvim inputrc alacritty alacritty-macos macos-wm finicky
+stow zsh bash git tmux nvim inputrc alacritty alacritty-macos ghostty ghostty-macos macos-wm finicky
 # Linux
-stow zsh bash git tmux nvim inputrc alacritty alacritty-linux hypr noctalia chrome
+stow zsh bash git tmux nvim inputrc alacritty alacritty-linux ghostty ghostty-linux hypr noctalia chrome
 ```
 Per-machine git settings (e.g. email) go in `~/.gitconfig.local` (included by `.gitconfig`, not in repo).
 
@@ -28,6 +29,7 @@ Use `stow -n -v <pkg>` for a dry run, `stow -R <pkg>` after adding files, `stow 
 | action | macOS (skhd/yabai) | Linux (Hyprland) |
 |---|---|---|
 | terminal | cmd+Return | super+Return |
+| quick (drop-down) terminal | cmd+` (ghostty) | super+` (ghostty) |
 | focus window | alt+hjkl | alt+hjkl |
 | swap window | shift+alt+hjkl | shift+alt+hjkl |
 | warp window | ctrl+alt+hjkl | ctrl+alt+hjkl |
