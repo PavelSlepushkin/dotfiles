@@ -27,6 +27,11 @@ setopt histignorespace
 setopt histignorealldups
 # share history between sessions - useful for tmux
 setopt sharehistory
+# Claude Code writes bash-style commands; make zsh treat globs and '=' like bash does
+if [[ -n $CLAUDECODE ]]; then
+  setopt no_nomatch   # an unmatched glob stays as literal text instead of aborting
+  unsetopt equals     # '=word' is not expanded to a command path
+fi
 
 # my completions
 fpath=(~/.zsh/completions $fpath)
