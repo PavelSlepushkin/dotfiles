@@ -48,3 +48,8 @@ function grep1() {
 function cq() {
   ( cd ~/claude-scratch && claude "$@" )
 }
+
+# Start (or attach/switch to) the default "start" tmux session.
+function ts() {
+  ~/.tmux_start.sh "$@"
+}

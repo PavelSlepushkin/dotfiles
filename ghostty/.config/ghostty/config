@@ -9,6 +9,9 @@ window-padding-y = 2
 copy-on-select = clipboard
 confirm-close-surface = false
 
+# Start/attach "start" tmux session via ~/.tmux_start.sh (opens a fresh session if already attached).
+command = ~/.tmux_start.sh --new-if-attached
+
 # Quick (drop-down) terminal on cmd+` (macOS) / super+` (Hyprland).
 # super == cmd in ghostty. Global keybinds need Ghostty running:
 #   macOS: Accessibility permission for Ghostty; Linux: Hyprland >= 0.56 (vicinae-hotkey-v1).
