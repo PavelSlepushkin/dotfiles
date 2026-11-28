@@ -8,7 +8,8 @@ fi
 
 S=start
 if ! tmux has-session -t "=$S" 2>/dev/null; then
-    tmux new-session -d -s "$S" -n notes -c "$HOME/notes"
+    tmux new-session -d -s "$S" -n notes -c "$HOME"
+    tmux send-keys -t "=$S:notes" "cd ~/notes" Enter
     tmux new-window -t "=$S" -n git -c "$HOME/git"
     tmux new-window -t "=$S" -n cmds -c "$HOME"
     tmux select-window -t "=$S:cmds"
