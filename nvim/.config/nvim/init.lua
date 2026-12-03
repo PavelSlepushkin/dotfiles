@@ -77,54 +77,37 @@ require('lazy').setup({
       } },
       spec = {
         { '<leader>s', group = '[S]earch' },
-        { '<leader>z', group = 'Telekasten' },
       },
     },
   },
 
   { -- fuzzy finder
-    'nvim-telescope/telescope.nvim',
+    'ibhagwan/fzf-lua',
     event = 'VimEnter',
-    branch = '0.1.x',
-    dependencies = {
-      'nvim-lua/plenary.nvim',
-      {
-        'nvim-telescope/telescope-fzf-native.nvim',
-        build = 'make',
-        cond = function()
-          return vim.fn.executable 'make' == 1
-        end,
-      },
-      'nvim-telescope/telescope-ui-select.nvim',
-    },
     config = function()
-      local telescope = require 'telescope'
-      local themes = require 'telescope.themes'
-      telescope.setup { extensions = { ['ui-select'] = { themes.get_dropdown() } } }
-      pcall(telescope.load_extension, 'fzf')
-      pcall(telescope.load_extension, 'ui-select')
+      local fzf = require 'fzf-lua'
+      fzf.setup {
+        'default-title',
+        winopts = { backdrop = 95 }, -- 100 = no dimming layer behind the picker
+      }
 
-      local builtin = require 'telescope.builtin'
+      fzf.register_ui_select()
+
       local map = function(lhs, rhs, desc)
         vim.keymap.set('n', lhs, rhs, { desc = desc })
       end
-      map('<leader>sh', builtin.help_tags, '[S]earch [H]elp')
-      map('<leader>sk', builtin.keymaps, '[S]earch [K]eymaps')
-      map('<leader>sf', builtin.find_files, '[S]earch [F]iles')
-      map('<leader>ss', builtin.builtin, '[S]earch [S]elect Telescope')
-      map('<leader>sw', builtin.grep_string, '[S]earch current [W]ord')
-      map('<leader>sg', builtin.live_grep, '[S]earch by [G]rep')
-      map('<leader>sr', builtin.resume, '[S]earch [R]esume')
-      map('<leader>s.', builtin.oldfiles, '[S]earch Recent Files')
-      map('<leader><leader>', builtin.buffers, '[ ] Find existing buffers')
-      map('<leader>/', function()
-        builtin.current_buffer_fuzzy_find(themes.get_dropdown { winblend = 10, previewer = false })
-      end, '[/] Fuzzy search in current buffer')
-      map('<leader>s/', function()
-        builtin.live_grep { grep_open_files = true, prompt_title = 'Live Grep in Open Files' }
-      end, '[S]earch [/] in Open Files')
+      map('<leader>sh', fzf.helptags, '[S]earch [H]elp')
+      map('<leader>sk', fzf.keymaps, '[S]earch [K]eymaps')
+      map('<leader>sf', fzf.files, '[S]earch [F]iles')
+      map('<leader>sw', fzf.grep_cword, '[S]earch current [W]ord')
+      map('<leader>sg', fzf.live_grep, '[S]earch by [G]rep')
+      map('<leader>sr', fzf.resume, '[S]earch [R]esume')
+      map('<leader>s.', fzf.oldfiles, '[S]earch Recent Files')
+      map('<leader><leader>', fzf.buffers, '[ ] Find existing buffers')
+      map('<leader>/', fzf.blines, '[/] Fuzzy search in current buffer')
+      map('<leader>s/', fzf.lines, '[S]earch [/] in Open Buffers')
       map('<leader>sn', function()
-        builtin.find_files { cwd = vim.fn.stdpath 'config' }
+        fzf.files { cwd = vim.fn.stdpath 'config' }
       end, '[S]earch [N]eovim files')
     end,
   },
