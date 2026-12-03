@@ -41,117 +41,167 @@ vim.api.nvim_create_autocmd('TextYankPost', {
 
 require 'custom.keymaps'
 
--- [[ lazy.nvim ]]
-local lazypath = vim.fn.stdpath 'data' .. '/lazy/lazy.nvim'
-if not vim.uv.fs_stat(lazypath) then
-  local out = vim.fn.system { 'git', 'clone', '--filter=blob:none', '--branch=stable', 'https://github.com/folke/lazy.nvim.git', lazypath }
-  if vim.v.shell_error ~= 0 then
-    error('Error cloning lazy.nvim:\n' .. out)
+-- [[ Plugins (vim.pack) ]]
+vim.api.nvim_create_autocmd('PackChanged', {
+  group = vim.api.nvim_create_augroup('pack-hooks', { clear = true }),
+  callback = function(ev)
+    local name, kind = ev.data.spec.name, ev.data.kind
+    if kind ~= 'install' and kind ~= 'update' then
+      return
+    end
+    if name == 'nvim-treesitter' then
+      if not ev.data.active then
+        vim.cmd.packadd 'nvim-treesitter'
+      end
+      vim.cmd 'TSUpdate'
+    elseif name == 'markdown-preview.nvim' then
+      if not ev.data.active then
+        vim.cmd.packadd 'markdown-preview.nvim'
+      end
+      vim.fn['mkdp#util#install']()
+    end
+  end,
+})
+
+local gh = function(x)
+  return 'https://github.com/' .. x
+end
+
+vim.pack.add {
+  gh 'sainnhe/everforest',
+  gh 'lewis6991/gitsigns.nvim',
+  gh 'folke/which-key.nvim',
+  gh 'ibhagwan/fzf-lua',
+  gh 'echasnovski/mini.nvim',
+  { src = gh 'nvim-treesitter/nvim-treesitter', version = 'master' },
+  gh 'rafamadriz/friendly-snippets',
+  { src = gh 'saghen/blink.cmp', version = vim.version.range '*' }, -- release tag => prebuilt binaries
+  gh 'stevearc/conform.nvim',
+  gh 'alexghergh/nvim-tmux-navigation',
+  gh 'tpope/vim-sleuth', -- detect tabstop and shiftwidth automatically
+  gh 'towolf/vim-helm',
+  { src = gh 'kylechui/nvim-surround', version = vim.version.range '*' }, -- ys( / cs]( / ds"
+  gh 'lukas-reineke/indent-blankline.nvim',
+  gh 'folke/ts-comments.nvim', -- better gc commentstrings (e.g. terraform)
+  gh 'jinh0/eyeliner.nvim', -- f/t jump highlights
+  gh 'iamcco/markdown-preview.nvim',
+  gh 'tpope/vim-fugitive',
+  -- gh 'tpope/vim-rhubarb',
+  -- gh 'sindrets/diffview.nvim',
+}
+
+-- [[ Plugin configuration ]]
+vim.cmd.colorscheme 'everforest'
+
+require('gitsigns').setup {
+  signs = {
+    add = { text = '+' },
+    change = { text = '~' },
+    delete = { text = '_' },
+    topdelete = { text = '‾' },
+    changedelete = { text = '~' },
+  },
+}
+
+require('which-key').setup {
+  icons = {
+    mappings = vim.g.have_nerd_font,
+    keys = vim.g.have_nerd_font and {} or {
+      Up = '<Up> ', Down = '<Down> ', Left = '<Left> ', Right = '<Right> ',
+      C = '<C-…> ', M = '<M-…> ', D = '<D-…> ', S = '<S-…> ',
+      CR = '<CR> ', Esc = '<Esc> ', NL = '<NL> ', BS = '<BS> ', Space = '<Space> ', Tab = '<Tab> ',
+      ScrollWheelDown = '<ScrollWheelDown> ', ScrollWheelUp = '<ScrollWheelUp> ',
+    },
+  },
+  spec = {
+    { '<leader>s', group = '[S]earch' },
+  },
+}
+
+do
+  local fzf = require 'fzf-lua'
+  fzf.setup {
+    'default-title',
+    winopts = { backdrop = 95 }, -- 100 = no dimming layer behind the picker
+  }
+  fzf.register_ui_select()
+
+  local map = function(lhs, rhs, desc)
+    vim.keymap.set('n', lhs, rhs, { desc = desc })
+  end
+  map('<leader>sh', fzf.helptags, '[S]earch [H]elp')
+  map('<leader>sk', fzf.keymaps, '[S]earch [K]eymaps')
+  map('<leader>sf', fzf.files, '[S]earch [F]iles')
+  map('<leader>sw', fzf.grep_cword, '[S]earch current [W]ord')
+  map('<leader>sg', fzf.live_grep, '[S]earch by [G]rep')
+  map('<leader>sr', fzf.resume, '[S]earch [R]esume')
+  map('<leader>s.', fzf.oldfiles, '[S]earch Recent Files')
+  map('<leader><leader>', fzf.buffers, '[ ] Find existing buffers')
+  map('<leader>/', fzf.blines, '[/] Fuzzy search in current buffer')
+  map('<leader>s/', fzf.lines, '[S]earch [/] in Open Buffers')
+  map('<leader>sn', function()
+    fzf.files { cwd = vim.fn.stdpath 'config' }
+  end, '[S]earch [N]eovim files')
+end
+
+require('mini.ai').setup { n_lines = 500 } -- better a/i textobjects
+require('mini.cursorword').setup() -- underline word under cursor
+do
+  local statusline = require 'mini.statusline'
+  statusline.setup { use_icons = vim.g.have_nerd_font }
+  statusline.section_location = function()
+    return '%2l:%-2v'
   end
 end
-vim.opt.rtp:prepend(lazypath)
 
-require('lazy').setup({
-  { -- git signs in the gutter
-    'lewis6991/gitsigns.nvim',
-    opts = {
-      signs = {
-        add = { text = '+' },
-        change = { text = '~' },
-        delete = { text = '_' },
-        topdelete = { text = '‾' },
-        changedelete = { text = '~' },
-      },
-    },
-  },
-
-  { -- pending keybinds popup
-    'folke/which-key.nvim',
-    event = 'VimEnter',
-    opts = {
-      icons = { mappings = vim.g.have_nerd_font, keys = vim.g.have_nerd_font and {} or {
-        Up = '<Up> ', Down = '<Down> ', Left = '<Left> ', Right = '<Right> ',
-        C = '<C-…> ', M = '<M-…> ', D = '<D-…> ', S = '<S-…> ',
-        CR = '<CR> ', Esc = '<Esc> ', NL = '<NL> ', BS = '<BS> ', Space = '<Space> ', Tab = '<Tab> ',
-        ScrollWheelDown = '<ScrollWheelDown> ', ScrollWheelUp = '<ScrollWheelUp> ',
-      } },
-      spec = {
-        { '<leader>s', group = '[S]earch' },
-      },
-    },
-  },
-
-  { -- fuzzy finder
-    'ibhagwan/fzf-lua',
-    event = 'VimEnter',
-    config = function()
-      local fzf = require 'fzf-lua'
-      fzf.setup {
-        'default-title',
-        winopts = { backdrop = 95 }, -- 100 = no dimming layer behind the picker
-      }
-
-      fzf.register_ui_select()
-
-      local map = function(lhs, rhs, desc)
-        vim.keymap.set('n', lhs, rhs, { desc = desc })
-      end
-      map('<leader>sh', fzf.helptags, '[S]earch [H]elp')
-      map('<leader>sk', fzf.keymaps, '[S]earch [K]eymaps')
-      map('<leader>sf', fzf.files, '[S]earch [F]iles')
-      map('<leader>sw', fzf.grep_cword, '[S]earch current [W]ord')
-      map('<leader>sg', fzf.live_grep, '[S]earch by [G]rep')
-      map('<leader>sr', fzf.resume, '[S]earch [R]esume')
-      map('<leader>s.', fzf.oldfiles, '[S]earch Recent Files')
-      map('<leader><leader>', fzf.buffers, '[ ] Find existing buffers')
-      map('<leader>/', fzf.blines, '[/] Fuzzy search in current buffer')
-      map('<leader>s/', fzf.lines, '[S]earch [/] in Open Buffers')
-      map('<leader>sn', function()
-        fzf.files { cwd = vim.fn.stdpath 'config' }
-      end, '[S]earch [N]eovim files')
-    end,
-  },
-
-  { -- small independent modules
-    'echasnovski/mini.nvim',
-    config = function()
-      require('mini.ai').setup { n_lines = 500 } -- better a/i textobjects
-      require('mini.cursorword').setup() -- underline word under cursor
-      local statusline = require 'mini.statusline'
-      statusline.setup { use_icons = vim.g.have_nerd_font }
-      statusline.section_location = function()
-        return '%2l:%-2v'
-      end
-    end,
-  },
-
-  { -- syntax highlighting
-    'nvim-treesitter/nvim-treesitter',
-    build = ':TSUpdate',
-    main = 'nvim-treesitter.configs',
-    opts = {
-      ensure_installed = { 'bash', 'c', 'diff', 'html', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'query', 'vim', 'vimdoc' },
-      auto_install = true,
-      highlight = { enable = true },
-      indent = { enable = true },
-    },
-    config = function(_, opts)
-      require('nvim-treesitter.configs').setup(opts)
-      vim.api.nvim_create_autocmd('FileType', {
-        pattern = 'markdown',
-        callback = function()
-          vim.treesitter.stop()
-        end,
-      })
-    end,
-  },
-
-  { import = 'custom.plugins' },
-}, {
-  ui = {
-    icons = vim.g.have_nerd_font and {} or {
-      cmd = '⌘', config = '🛠', event = '📅', ft = '📂', init = '⚙', keys = '🗝', plugin = '🔌',
-      runtime = '💻', require = '🌙', source = '📄', start = '🚀', task = '📌', lazy = '💤 ',
-    },
-  },
+require('nvim-treesitter.configs').setup {
+  ensure_installed = { 'bash', 'c', 'diff', 'html', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'query', 'vim', 'vimdoc' },
+  auto_install = true,
+  highlight = { enable = true },
+  indent = { enable = true },
+}
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = 'markdown',
+  callback = function()
+    vim.treesitter.stop()
+  end,
 })
+
+---@module 'blink.cmp'
+---@type blink.cmp.Config
+require('blink.cmp').setup {
+  keymap = { preset = 'default' },
+  appearance = { use_nvim_cmp_as_default = true, nerd_font_variant = 'mono' },
+  sources = { default = { 'path', 'snippets', 'buffer' } },
+}
+
+require('conform').setup {
+  notify_on_error = false,
+  format_on_save = { timeout_ms = 1000 },
+  formatters_by_ft = {
+    terraform = { 'terraform_fmt' },
+    ['terraform-vars'] = { 'terraform_fmt' },
+    hcl = { 'terraform_fmt' },
+  },
+}
+vim.keymap.set('', '<leader>f', function()
+  require('conform').format { async = true }
+end, { desc = '[F]ormat buffer' })
+
+do
+  local nvim_tmux_nav = require 'nvim-tmux-navigation'
+  nvim_tmux_nav.setup {
+    disable_when_zoomed = true, -- defaults to false
+  }
+  vim.keymap.set('n', '<C-h>', nvim_tmux_nav.NvimTmuxNavigateLeft)
+  vim.keymap.set('n', '<C-j>', nvim_tmux_nav.NvimTmuxNavigateDown)
+  vim.keymap.set('n', '<C-k>', nvim_tmux_nav.NvimTmuxNavigateUp)
+  vim.keymap.set('n', '<C-l>', nvim_tmux_nav.NvimTmuxNavigateRight)
+  vim.keymap.set('n', '<C-\\>', nvim_tmux_nav.NvimTmuxNavigateLastActive)
+  vim.keymap.set('n', '<C-Space>', nvim_tmux_nav.NvimTmuxNavigateNext)
+end
+
+require('nvim-surround').setup {}
+require('ibl').setup {}
+require('ts-comments').setup {}
+require('eyeliner').setup { highlight_on_key = true, dim = true }
