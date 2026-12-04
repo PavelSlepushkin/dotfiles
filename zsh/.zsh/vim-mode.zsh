@@ -11,6 +11,9 @@ bindkey -M viins "^[[1;3C" forward-word
 bindkey -M viins "^[[1;3D" backward-word
 bindkey -M viins "^[[1;5C" forward-word
 bindkey -M viins "^[[1;5D" backward-word
+# Rex (and iTerm "natural text editing") send alt+right/left as ESC f / ESC b
+bindkey -M viins "^[f" forward-word
+bindkey -M viins "^[b" backward-word
 # home/end for macOs
 bindkey -M viins "^[[1~" beginning-of-line
 bindkey -M viins "^[[4~" end-of-line
