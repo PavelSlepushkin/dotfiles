@@ -9,6 +9,7 @@ packages or `$OSTYPE` checks inside the file.
 | zsh, bash, git, tmux, nvim, inputrc, alacritty, ghostty | ✓ | ✓ | shared |
 | alacritty-macos / alacritty-linux | ✓ | ✓ | `~/.config/alacritty/os.toml` - stow one |
 | ghostty-macos / ghostty-linux | ✓ | ✓ | `~/.config/ghostty/os` - stow one |
+| rex | ✓ | | Rex terminal multiplexer `~/.config/rex/init.lua` (stow with `--no-folding`) |
 | macos-wm, finicky | ✓ | | yabai, skhd, borders; browser picker |
 | hypr, noctalia, chrome | | ✓ | Hyprland (incl. super+c/v copy/paste); Noctalia shell; chrome flags |
 | i3 | | (✓) | legacy X11 |

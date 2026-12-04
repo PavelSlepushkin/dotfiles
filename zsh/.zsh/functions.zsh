@@ -32,7 +32,16 @@ function zsh_add_completion() {
 }
 
 function set_tmux_pane_name_k8sconfig() {
-    [[ -v KUBECONFIG ]] && tmux rename-window $(basename $KUBECONFIG .yaml)
+    [[ -v KUBECONFIG ]] || return 0
+    local name=${KUBECONFIG:t:r}
+    if [[ -n $REX_BLOCK ]]; then
+        # Rex: label is per pane; only call rex when the name changed
+        [[ $name == $_k8s_last_block_label ]] && return 0
+        _k8s_last_block_label=$name
+        rex block rename "$REX_BLOCK" "$name" &>/dev/null
+    elif [[ -n $TMUX ]]; then
+        tmux rename-window "$name"
+    fi
 }
 typeset -a precmd_functions
 # append the function to our array of precmd functions
