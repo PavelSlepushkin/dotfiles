@@ -9,8 +9,8 @@ window-padding-y = 2
 copy-on-select = clipboard
 confirm-close-surface = false
 
-# Start/attach "start" tmux session via ~/.tmux_start.sh (opens a fresh session if already attached).
-command = shell:if [ -x "$HOME/.tmux_start.sh" ]; then exec "$HOME/.tmux_start.sh" --new-if-attached; else exec "${SHELL:-/bin/sh}" -l; fi
+# start.sh: attach the "start" tmux session if ~/.tmux_start.sh is stowed, else a login shell.
+command = shell:~/.config/ghostty/start.sh
 
 # Quick (drop-down) terminal on cmd+` (macOS) / super+` (Hyprland).
 # super == cmd in ghostty. Global keybinds need Ghostty running:

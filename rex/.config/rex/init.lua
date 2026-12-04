@@ -45,7 +45,11 @@ rex.action{
   name = "new_tab_home",
   title = "New Tab in Home",
   run = function(ctx, args)
-    return rex.session.new_window{ layout = home_shell() }
+    local res = rex.session.new_window{ layout = home_shell() }
+    -- The server marks the window active, but the app keeps showing the old tab:
+    -- jump to the last tab (the new one) client-side.
+    rex.client.queue("client.tab.goto", { index = -1 })
+    return res
   end,
 }
 
@@ -67,3 +71,10 @@ rex.unbind("cmd+t")
 rex.bind("cmd+t", "new_tab_home")
 rex.unbind("cmd+d")
 rex.bind("cmd+d", "split_right_home")
+
+-- tmux prefix+z: zoom/unzoom the current pane
+rex.bind("ctrl+b>z", "pane.zoom")
+
+-- Quick (drop-down) terminal on cmd+`, same key as ghostty (see ghostty/config).
+-- Both claim it globally on macOS: run only one of them at a time.
+rex.bind("cmd+`", "client.quick_terminal.toggle")
