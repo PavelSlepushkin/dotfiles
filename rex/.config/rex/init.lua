@@ -78,3 +78,6 @@ rex.bind("ctrl+b>z", "pane.zoom")
 -- Quick (drop-down) terminal on cmd+`, same key as ghostty (see ghostty/config).
 -- Both claim it globally on macOS: run only one of them at a time.
 rex.bind("cmd+`", "client.quick_terminal.toggle")
+
+-- tmux prefix+e: kubeconfig picker (the kc widget on Alt+k, see zsh functions.zsh)
+rex.bind("ctrl+b>e", "pane.send_key", { key = "alt+k" })

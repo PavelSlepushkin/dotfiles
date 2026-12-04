@@ -1,0 +1,4 @@
+#compdef kc
+local -a names=( ~/.kube/*.yaml(N.om:t:r) )
+names=( ${names:#--*} )
+compadd -V kubeconfigs -a names

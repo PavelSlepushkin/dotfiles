@@ -47,6 +47,43 @@ typeset -a precmd_functions
 # append the function to our array of precmd functions
 precmd_functions+=(set_tmux_pane_name_k8sconfig)
 
+# [k]ube [c]onfig: switch KUBECONFIG to an existing ~/.kube/<name>.yaml
+# (rcl fetches a fresh one from rancher; kc only reuses what is there).
+#   kc            fzf picker, newest first, preview shows age and API server
+#   kc ie1 prd    picker pre-filtered; a single match is taken without the picker
+#   kc -          back to the previous kubeconfig
+# Alt+k runs the picker from the command line (rex/tmux prefix+e send Alt+k).
+function _kc_pick() {
+    local -a names=( ~/.kube/*.yaml(N.om:t:r) )
+    names=( ${names:#--*} )
+    print -rl -- $names |
+        fzf --query "$*" --select-1 --exit-0 --height 40% --reverse \
+            --preview 'f=~/.kube/{}.yaml; date -r "$f" "+%F %R"; grep -m1 "server:" "$f"'
+}
+
+function kc() {
+    local name
+    if [[ $1 == - ]]; then
+        name=${_KC_PREV:?no previous kubeconfig}
+    else
+        name=$(_kc_pick "$@")
+        if [[ -z $name ]]; then
+            [[ -n $* ]] && print -u2 "kc: no kubeconfig matches '$*'; fetch it with: rcl $*"
+            return 1
+        fi
+    fi
+    [[ -v KUBECONFIG ]] && _KC_PREV=${KUBECONFIG:t:r}
+    export KUBECONFIG=~/.kube/$name.yaml
+}
+
+function _kc_widget() {
+    kc && set_tmux_pane_name_k8sconfig
+    zle reset-prompt
+}
+zle -N _kc_widget
+bindkey -M viins '^[k' _kc_widget
+bindkey -M vicmd '^[k' _kc_widget
+
 # grep1
 function grep1() {
     awk -v pattern="${1:?pattern is empty}" 'NR==1 || $0~pattern' "${2:-/dev/stdin}";
