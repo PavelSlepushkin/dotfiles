@@ -1,14 +1,5 @@
--- Migrated from tmux and iTerm2 by the Rex onboarding walkthrough.
-
 -- tmux prefix ctrl+b: keep it reachable for programs that use it themselves.
 rex.bind("ctrl+b>ctrl+b", "pane.send_key", { key = "ctrl+b" })
-
--- ~/.tmux.conf:10
-rex.bind("ctrl+b>shift+c", "new_tab_home")
-
--- iTerm2 profile Keyboard Map: hex codes of one key
--- (ctrl+2..8 dropped: ctrl+N switches tabs, see below)
-rex.bind("ctrl+-", "pane.send_key", { key = "ctrl+shift+-" })
 
 -- ctrl+N switches tabs; cmd+N is left to skhd (focus display + macOS desktop N,
 -- whose macOS shortcut was moved to ctrl+alt+cmd+N to free ctrl+N).
@@ -43,18 +34,6 @@ local home_shell = function()
 end
 
 rex.action{
-  name = "new_tab_home",
-  title = "New Tab in Home",
-  run = function(ctx, args)
-    local res = rex.session.new_window{ layout = home_shell() }
-    -- The server marks the window active, but the app keeps showing the old tab:
-    -- jump to the last tab (the new one) client-side.
-    rex.client.queue("client.tab.goto", { index = -1 })
-    return res
-  end,
-}
-
-rex.action{
   name = "split_right_home",
   title = "Split Right in Home",
   run = function(ctx, args)
@@ -79,6 +58,3 @@ rex.bind("ctrl+b>z", "pane.zoom")
 -- Quick (drop-down) terminal on cmd+`, same key as ghostty (see ghostty/config).
 -- Both claim it globally on macOS: run only one of them at a time.
 rex.bind("cmd+`", "client.quick_terminal.toggle")
-
--- tmux prefix+e: kubeconfig picker (the kc widget on Alt+k, see zsh functions.zsh)
-rex.bind("ctrl+b>e", "pane.send_key", { key = "alt+k" })
