@@ -73,7 +73,7 @@ vim.pack.add {
   gh 'folke/which-key.nvim',
   gh 'ibhagwan/fzf-lua',
   gh 'echasnovski/mini.nvim',
-  { src = gh 'nvim-treesitter/nvim-treesitter', version = 'master' },
+  gh 'nvim-treesitter/nvim-treesitter',
   gh 'rafamadriz/friendly-snippets',
   { src = gh 'saghen/blink.cmp', version = vim.version.range '*' }, -- release tag => prebuilt binaries
   gh 'stevearc/conform.nvim',
@@ -154,16 +154,19 @@ do
   end
 end
 
-require('nvim-treesitter.configs').setup {
-  ensure_installed = { 'bash', 'c', 'diff', 'html', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'query', 'vim', 'vimdoc' },
-  auto_install = true,
-  highlight = { enable = true },
-  indent = { enable = true },
-}
+-- nvim-treesitter (main) only installs parsers (needs tree-sitter-cli); highlighting and
+-- indent are enabled here. A missing parser is installed and used from the next open.
 vim.api.nvim_create_autocmd('FileType', {
-  pattern = 'markdown',
-  callback = function()
-    vim.treesitter.stop()
+  group = vim.api.nvim_create_augroup('treesitter-start', { clear = true }),
+  callback = function(ev)
+    if pcall(vim.treesitter.start) then
+      vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+    else
+      local lang = vim.treesitter.language.get_lang(ev.match)
+      if vim.list_contains(require('nvim-treesitter').get_available(), lang) then
+        require('nvim-treesitter').install(lang)
+      end
+    end
   end,
 })
 
