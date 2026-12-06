@@ -9,9 +9,6 @@ window-padding-y = 2
 copy-on-select = clipboard
 confirm-close-surface = false
 
-# start.sh: attach the "start" tmux session if ~/.tmux_start.sh is stowed, else a login shell.
-command = shell:~/.config/ghostty/start.sh
-
 # Quick (drop-down) terminal on cmd+` (macOS) / super+` (Hyprland).
 # super == cmd in ghostty. Global keybinds need Ghostty running:
 #   macOS: Accessibility permission for Ghostty; Linux: Hyprland >= 0.56 (vicinae-hotkey-v1).
@@ -20,5 +17,13 @@ quick-terminal-position = top
 quick-terminal-size = 45%
 quick-terminal-screen = mouse
 quick-terminal-animation-duration = 0.1
+
+# tmux-style prefix (ctrl+b) binds for splits and new tab.
+# On a US layout, " and % are shift+' and shift+5 (unshifted codepoint + shift).
+keybind = ctrl+b>ctrl+b=text:\x02
+keybind = ctrl+b>shift+'=new_split:down
+keybind = ctrl+b>shift+5=new_split:right
+keybind = ctrl+b>c=new_tab
+keybind = ctrl+b>shift+c=new_tab
 
 config-file = ?os
