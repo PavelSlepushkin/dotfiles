@@ -99,3 +99,44 @@ function cq() {
 function ts() {
   ~/.tmux_start.sh "$@"
 }
+
+# extrakto-style word picker (ctrl+b>tab / ctrl+b>shift+tab in ghostty/config and rex init.lua):
+# the terminal types the path of a scrollback dump at the prompt, then sends ^X^X i / ^X^X y.
+# The widget takes the path back off the command line, fzf-picks a word (newest output
+# first) and inserts it, or copies it to the clipboard.
+function _extract_words() {
+    awk '{ l[NR] = $0 } END {
+        for (i = NR; i > 0; i--) {
+            n = split(l[i], w, /[ \t]+/)
+            for (j = 1; j <= n; j++) {
+                x = w[j]
+                gsub(/^[^[:alnum:]\/~.$_-]+/, "", x); gsub(/[^[:alnum:]\/_-]+$/, "", x)
+                if (length(x) >= 3 && x ~ /[[:alnum:]]/ && !seen[x]++) print x
+            }
+        }
+    }' "$1"
+}
+function _extract_widget() {
+    local -a toks=(${(z)LBUFFER})
+    local raw=$toks[-1] word
+    local file=${(Q)raw}
+    [[ -f $file ]] || return
+    LBUFFER=${LBUFFER%$raw}
+    word=$(_extract_words "$file" | fzf --height=40% --reverse --prompt="${WIDGET#_extract_}> ")
+    rm -f -- "$file"
+    if [[ -n $word ]]; then
+        if [[ $WIDGET == _extract_copy ]]; then
+            if [[ $OSTYPE == darwin* ]]; then print -rn -- $word | pbcopy
+            else print -rn -- $word | wl-copy; fi
+        else
+            LBUFFER+=$word
+        fi
+    fi
+    zle reset-prompt
+}
+zle -N _extract_insert _extract_widget
+zle -N _extract_copy _extract_widget
+bindkey -M viins '^X^Xi' _extract_insert
+bindkey -M vicmd '^X^Xi' _extract_insert
+bindkey -M viins '^X^Xy' _extract_copy
+bindkey -M vicmd '^X^Xy' _extract_copy
