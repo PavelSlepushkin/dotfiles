@@ -27,6 +27,16 @@ setopt histignorespace
 setopt histignorealldups
 # share history between sessions - useful for tmux
 setopt sharehistory
+# keep secret-looking commands out of $HISTFILE (return 2: kept in this session's history only)
+_hist_no_secrets() {
+  emulate -L zsh
+  local line=${1%%$'\n'}
+  if [[ $line == *(AWS_SECRET_ACCESS_KEY|AWS_SESSION_TOKEN|_TOKEN=|_API_KEY=|PASSWORD=|password=|Authorization:|PRIVATE-TOKEN|X-Vault-Token)* ]] ||
+     [[ $line =~ '(AKIA|ASIA)[0-9A-Z]{16}|glpat-|hvs\.|eyJ[A-Za-z0-9_-]{10,}\.|atlasv1\.|sk-[A-Za-z0-9_-]{20,}' ]]; then
+    return 2
+  fi
+}
+autoload -Uz add-zsh-hook && add-zsh-hook zshaddhistory _hist_no_secrets
 # Claude Code writes bash-style commands; make zsh treat globs and '=' like bash does
 if [[ -n $CLAUDECODE ]]; then
   setopt no_nomatch   # an unmatched glob stays as literal text instead of aborting
