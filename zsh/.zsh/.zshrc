@@ -88,3 +88,9 @@ source <(fzf --zsh)
 
 # To customize prompt, run `p10k configure` or edit ~/.zsh/.p10k.zsh.
 [[ ! -f ~/.zsh/.p10k.zsh ]] || source ~/.zsh/.p10k.zsh
+
+#ghostty quick_terminal
+if [[ "$GHOSTTY_QUICK_TERMINAL" == "1" ]]; then
+  # Everforest Dark variants (pick one):
+   printf '\e]11;#1e2326\a'  # bg_dim (subtly darker than standard Medium)
+fi
