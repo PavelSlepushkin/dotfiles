@@ -68,6 +68,9 @@ for f in $ZDOTDIR/work/*.zsh(N); do source $f; done
 # vault 
 export VAULT_ADDR=https://vault.core.aws.kyriba.com 
 #Plugins
+# fzf-tab: Tab completion opens an fzf picker; must load after compinit, before autosuggestions
+zsh_add_plugin "Aloxaf/fzf-tab"
+zstyle ':completion:*' menu no
 zsh_add_plugin "zsh-users/zsh-autosuggestions"
 zsh_add_plugin "zsh-users/zsh-syntax-highlighting"
 zsh_add_plugin "romkatv/powerlevel10k"
