@@ -18,3 +18,9 @@ GNU Stow repo. Each top-level dir is a package whose contents mirror `$HOME`
 - Work-related files (awsp, work functions, `_rcl`) are NOT in this repo: they live in the private repo
   `~/dotfiles-work` (package `zsh-work`, stowed with `stow -d ~/dotfiles-work -t ~ zsh-work`).
   `.zshrc` sources `~/.zsh/work/*.zsh` if present. Never commit work-related content here.
+
+## Judgment
+
+When asked whether something can be done (in ghostty, rex, tmux, Hyprland, ...), give a verdict,
+not just an implementation. If it needs a lot of config or workarounds for little value, say so
+plainly ("possible, but not worth it") and point to the tool or flow where it fits better.
