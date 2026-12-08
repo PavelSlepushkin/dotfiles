@@ -140,3 +140,10 @@ bindkey -M viins '^X^Xi' _extract_insert
 bindkey -M vicmd '^X^Xi' _extract_insert
 bindkey -M viins '^X^Xy' _extract_copy
 bindkey -M vicmd '^X^Xy' _extract_copy
+
+# [k]ube [cert]: show the certificate of a TLS secret (first cert of tls.crt)
+#   kcert <secret> [-n ns]
+function kcert() {
+    kubectl get secret "$@" -o jsonpath='{.data.tls\.crt}' | base64 -d |
+        openssl x509 -noout -subject -issuer -dates -ext subjectAltName
+}
