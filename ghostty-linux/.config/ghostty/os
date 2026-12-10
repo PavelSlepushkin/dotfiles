@@ -5,4 +5,4 @@ font-style-bold = Regular
 font-size = 11
 
 # Force client-side GTK titlebar/menu instead of server-side decorations on Wayland/Hyprland
-window-decoration = client
+window-decoration = auto
