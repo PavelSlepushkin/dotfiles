@@ -6,7 +6,7 @@ packages or `$OSTYPE` checks inside the file.
 
 | package | macOS | Linux | notes |
 |---|:-:|:-:|---|
-| zsh, bash, git, tmux, nvim, inputrc, alacritty, ghostty | ✓ | ✓ | shared |
+| zsh, bash, git, tmux, nvim, inputrc, alacritty, ghostty, mpv | ✓ | ✓ | shared |
 | alacritty-macos / alacritty-linux | ✓ | ✓ | `~/.config/alacritty/os.toml` - stow one |
 | ghostty-macos / ghostty-linux | ✓ | ✓ | `~/.config/ghostty/os` - stow one |
 | rex | ✓ | | Rex terminal multiplexer `~/.config/rex/init.lua` (stow with `--no-folding`) |
@@ -18,9 +18,9 @@ packages or `$OSTYPE` checks inside the file.
 ```sh
 git clone git@github.com:PavelSlepushkin/dotfiles.git ~/dotfiles && cd ~/dotfiles
 # macOS (brew install stow)
-stow zsh bash git tmux nvim inputrc alacritty alacritty-macos ghostty ghostty-macos macos-wm finicky
+stow zsh bash git tmux nvim inputrc alacritty alacritty-macos ghostty ghostty-macos mpv macos-wm finicky
 # Linux
-stow zsh bash git tmux nvim inputrc alacritty alacritty-linux ghostty ghostty-linux hypr noctalia chrome
+stow zsh bash git tmux nvim inputrc alacritty alacritty-linux ghostty ghostty-linux mpv hypr noctalia chrome
 ```
 Per-machine git settings (e.g. email) go in `~/.gitconfig.local` (included by `.gitconfig`, not in repo).
 
