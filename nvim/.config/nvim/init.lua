@@ -83,17 +83,14 @@ vim.pack.add {
   gh 'echasnovski/mini.nvim',
   gh 'nvim-treesitter/nvim-treesitter',
   gh 'stevearc/conform.nvim',
-  gh 'alexghergh/nvim-tmux-navigation',
   gh 'tpope/vim-sleuth', -- detect tabstop and shiftwidth automatically
   gh 'towolf/vim-helm',
-  { src = gh 'kylechui/nvim-surround', version = vim.version.range '*' }, -- ys( / cs]( / ds"
+  gh 'kylechui/nvim-surround',  -- ys( / cs]( / ds"
   gh 'lukas-reineke/indent-blankline.nvim',
   gh 'folke/ts-comments.nvim', -- better gc commentstrings (e.g. terraform)
   gh 'jinh0/eyeliner.nvim', -- f/t jump highlights
   gh 'iamcco/markdown-preview.nvim',
   gh 'tpope/vim-fugitive',
-  -- gh 'tpope/vim-rhubarb',
-  -- gh 'sindrets/diffview.nvim',
 }
 
 -- [[ Plugin configuration ]]
@@ -188,19 +185,6 @@ require('conform').setup {
 vim.keymap.set('', '<leader>f', function()
   require('conform').format { async = true }
 end, { desc = '[F]ormat buffer' })
-
-do
-  local nvim_tmux_nav = require 'nvim-tmux-navigation'
-  nvim_tmux_nav.setup {
-    disable_when_zoomed = true, -- defaults to false
-  }
-  vim.keymap.set('n', '<C-h>', nvim_tmux_nav.NvimTmuxNavigateLeft)
-  vim.keymap.set('n', '<C-j>', nvim_tmux_nav.NvimTmuxNavigateDown)
-  vim.keymap.set('n', '<C-k>', nvim_tmux_nav.NvimTmuxNavigateUp)
-  vim.keymap.set('n', '<C-l>', nvim_tmux_nav.NvimTmuxNavigateRight)
-  vim.keymap.set('n', '<C-\\>', nvim_tmux_nav.NvimTmuxNavigateLastActive)
-  vim.keymap.set('n', '<C-Space>', nvim_tmux_nav.NvimTmuxNavigateNext)
-end
 
 require('nvim-surround').setup {}
 require('ibl').setup {}
