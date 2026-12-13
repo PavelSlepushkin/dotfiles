@@ -25,10 +25,15 @@ vim.opt.cursorline = true
 vim.opt.scrolloff = 8
 vim.opt.wildmode = 'longest,list,full' -- bash-like tab completion
 vim.opt.termguicolors = true
+vim.opt.autocomplete = true
+vim.opt.completeopt = { 'menuone', 'noselect', 'fuzzy', 'popup' }
+vim.opt.pumheight = 10
+vim.opt.shortmess:append 'c' -- don't show ins-completion-menu messages
 
 -- [[ Basic keymaps / autocmds ]]
 vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
 vim.keymap.set('t', '<Esc><Esc>', '<C-\\><C-n>', { desc = 'Exit terminal mode' })
+vim.keymap.set('i', '<C-Space>', '<C-n>', { desc = 'Trigger completion' })
 -- <C-h/j/k/l> window navigation is provided by nvim-tmux-navigation
 
 vim.api.nvim_create_autocmd('TextYankPost', {
@@ -77,8 +82,6 @@ vim.pack.add {
   gh 'ibhagwan/fzf-lua',
   gh 'echasnovski/mini.nvim',
   gh 'nvim-treesitter/nvim-treesitter',
-  gh 'rafamadriz/friendly-snippets',
-  { src = gh 'saghen/blink.cmp', version = vim.version.range '*' }, -- release tag => prebuilt binaries
   gh 'stevearc/conform.nvim',
   gh 'alexghergh/nvim-tmux-navigation',
   gh 'tpope/vim-sleuth', -- detect tabstop and shiftwidth automatically
@@ -172,14 +175,6 @@ vim.api.nvim_create_autocmd('FileType', {
     end
   end,
 })
-
----@module 'blink.cmp'
----@type blink.cmp.Config
-require('blink.cmp').setup {
-  keymap = { preset = 'default' },
-  appearance = { use_nvim_cmp_as_default = true, nerd_font_variant = 'mono' },
-  sources = { default = { 'path', 'snippets', 'buffer' } },
-}
 
 require('conform').setup {
   notify_on_error = false,

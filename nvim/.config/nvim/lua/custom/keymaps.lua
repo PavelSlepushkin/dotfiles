@@ -11,9 +11,13 @@ vim.keymap.set('v', 'J', ":m '>+1<CR>gv=gv")
 vim.keymap.set('v', 'K', ":m '<-2<CR>gv=gv")
 vim.keymap.set('v', '<S-Down>', ":m '>+1<CR>gv=gv")
 vim.keymap.set('v', '<S-Up>', ":m '<-2<CR>gv=gv")
--- cursor up/down in insert mode leaves insert mode
-vim.keymap.set('i', '<Down>', '<Esc><Down>')
-vim.keymap.set('i', '<Up>', '<Esc><Up>')
+-- cursor up/down in insert mode navigates popup menu if visible, otherwise leaves insert mode
+vim.keymap.set('i', '<Down>', function()
+  return vim.fn.pumvisible() == 1 and '<C-n>' or '<Esc><Down>'
+end, { expr = true })
+vim.keymap.set('i', '<Up>', function()
+  return vim.fn.pumvisible() == 1 and '<C-p>' or '<Esc><Up>'
+end, { expr = true })
 
 -- keep cursor centered
 vim.keymap.set('n', '<C-d>', '<C-d>zz')
